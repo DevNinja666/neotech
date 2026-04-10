@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Plus, Trash2, X, Upload, File, Loader2, Download, Eye } from 'lucide-react';
 import { useGetFilesQuery, useRemoveFileMutation, useUploadFileMutation } from '../../../store/API'
 import { toast } from 'react-toastify';
 
 const FileManagementPanel = () => {
+  const { t } = useTranslation();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
   const [previewFile, setPreviewFile] = useState(null);
@@ -69,7 +71,7 @@ const FileManagementPanel = () => {
 
     try {
       await uploadFile(formDataToSend).unwrap();
-      toast.success('Fayl uğurla yükləndi!');
+      toast.success(t('adminFiles.uploadSuccess') || 'Fayl uğurla yükləndi!');
       refetch();
       closeModal();
     } catch (error) {
@@ -120,14 +122,14 @@ const FileManagementPanel = () => {
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
           <div>
-            <h1 className="text-4xl font-bold text-white mb-2">Fayl idarəetməsi</h1>
-            <p className="text-gray-400 mt-1">Tətbiqiniz üçün yüklənə bilən faylları idarə edin</p>
+            <h1 className="text-4xl font-bold text-white mb-2">{t('adminFiles.title')}</h1>
+            <p className="text-gray-400 mt-1">{t('adminFiles.subtitle')}</p>
           </div>
           <button 
             onClick={openModal}
             className="px-6 py-3 bg-white text-gray-900 font-semibold rounded-lg shadow-lg flex items-center gap-2 hover:bg-gray-100 transition-all duration-200"
           >
-            <Plus className="w-5 h-5" /> Fayl yüklə
+            <Plus className="w-5 h-5" /> {t('adminFiles.uploadFile')}
           </button>
         </div>
 
@@ -140,8 +142,8 @@ const FileManagementPanel = () => {
           ) : files?.length === 0 ? (
             <div className="p-12 text-center text-gray-400">
               <File className="w-16 h-16 mx-auto mb-4 opacity-50" />
-              <p className="text-xl">Hələ fayl yüklənməyib</p>
-              <p className="text-sm mt-2">İlk faylınızı əlavə etmək üçün "Fayl yüklə" düyməsinə klik edin</p>
+              <p className="text-xl">{t('adminFiles.noFiles') || 'Hələ fayl yüklənməyib'}</p>
+              <p className="text-sm mt-2">{t('adminFiles.clickToUpload') || 'İlk faylınızı əlavə etmək üçün \"Fayl yüklə\" düyməsinə klik edin'}</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6">

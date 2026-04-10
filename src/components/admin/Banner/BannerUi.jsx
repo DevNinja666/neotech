@@ -2,6 +2,7 @@ import { Loader2, Pen, Trash, Image, Plus } from "lucide-react";
 import { useState, useEffect } from "react";
 import Modal from "../../UI/Modal";
 import { toast } from "react-toastify";
+import { useTranslation } from 'react-i18next';
 import { 
   useAddBannerMutation, 
   useDeleteBannerMutation, 
@@ -13,6 +14,7 @@ import {
 } from '../../../store/API';
 
 const BannersUI = () => {
+  const { t } = useTranslation();
   const { data: categories, isCatsLoading } = useGetParentCategoriesQuery();
   const { data: bannersD, isBannersLoading, error, refetch } = useGetBannersQuery();
   const [deleteBanner] = useDeleteBannerMutation();
@@ -140,7 +142,7 @@ const BannersUI = () => {
           }
         }
         
-        toast.success("Banner uğurla əlavə edildi!");
+        toast.success(t('adminBanners.addBannerSuccess') || "Banner uğurla əlavə edildi!");
         refetch();
         onClose();
 
@@ -232,7 +234,7 @@ const BannersUI = () => {
 
     return (
       <div className=" rounded-xl p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-        <h2 className="text-2xl font-bold text-white mb-6">Yeni banner əlavə et</h2>
+        <h2 className="text-2xl font-bold text-white mb-6">{t('adminBanners.addBanner')}</h2>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
@@ -530,10 +532,10 @@ const BannersUI = () => {
               {isBannerLoading ? (
                 <>
                   <Loader2 className="w-5 h-5 animate-spin" />
-                  Yaradılır...
+                  {t('adminProduct.adding')}
                 </>
               ) : (
-                "Banner yarat"
+                t('adminBanners.addBanner')
               )}
             </button>
             <button
@@ -541,7 +543,7 @@ const BannersUI = () => {
               onClick={onClose}
               className="flex-1 bg-gray-600 hover:text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
             >
-              Ləğv et
+              {t('adminProduct.cancel')}
             </button>
           </div>
         </form>
@@ -1042,15 +1044,15 @@ const BannersUI = () => {
       <div className="container mx-auto">
         <div className="flex justify-between items-center mb-8">
           <div>
-            <h2 className="text-4xl font-bold text-white mb-2">Bannerlər</h2>
-            <p className="text-gray-400">Vebsayt bannerlərini idarə et</p>
+            <h2 className="text-4xl font-bold text-white mb-2">{t('adminBanners.title')}</h2>
+            <p className="text-gray-400">{t('adminBanners.subtitle')}</p>
           </div>
           <button
             onClick={() => setModalType("add")}
             className="md:px-6 md:py-3 px-4 py-2 bg-white text-sm md:text-base transition-all duration-300 rounded-lg font-semibold text-gray-900 shadow-lg transform hover:bg-gray-100 hover:scale-105 flex items-center gap-2"
           >
             <Plus className="w-5 h-5" />
-            Banner əlavə et
+            {t('adminBanners.addBanner')}
           </button>
         </div>
 
@@ -1080,7 +1082,7 @@ const BannersUI = () => {
 
                         <div className="absolute top-3 left-3">
                           <span className={`${banner.isActive ? 'bg-green-600' : 'bg-indigo-600'} text-white px-3 py-1 rounded-full text-sm font-semibold`}>
-                            {banner.isActive ? 'Aktiv' : 'Deaktiv'}
+                            {banner.isActive ? (t('adminProduct.active') || 'Aktiv') : (t('adminProduct.deactive') || 'Deaktiv')}
                           </span>
                         </div>
                       </div>
@@ -1132,7 +1134,7 @@ const BannersUI = () => {
                             )}
 
                             <div className="flex items-center text-sm">
-                              <span className="text-gray-400 w-20">Yaradılıb:</span>
+                              <span className="text-gray-400 w-20">{t('adminProduct.createdAt') || 'Yaradılıb'}:</span>
                               <span className="text-gray-300">
                                 {formatDate(banner.createdAt)}
                               </span>
@@ -1149,13 +1151,13 @@ const BannersUI = () => {
             {bannersD && bannersD.length === 0 && (
               <div className="text-center py-20">
                 <Image className="w-16 h-16 text-gray-600 mx-auto mb-4" />
-                <h3 className="text-xl font-semibold text-gray-400 mb-2">Banner tapılmadı</h3>
-                <p className="text-gray-500 mb-6">İlk bannerinizi yaradaraq başlayın</p>
+                <h3 className="text-xl font-semibold text-gray-400 mb-2">{t('adminBanners.noBanners') || 'Banner tapılmadı'}</h3>
+                <p className="text-gray-500 mb-6">{t('adminBanners.clickToCreate') || 'İlk bannerinizi yaradaraq başlayın'}</p>
                 <button
                   onClick={() => setModalType("add")}
                   className="px-6 py-3 bg-white transition rounded-lg font-semibold text-gray-900 hover:bg-gray-100"
                 >
-                  Banner əlavə et
+                  {t('adminBanners.addBanner')}
                 </button>
               </div>
             )}

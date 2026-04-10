@@ -143,7 +143,7 @@ const ProductsUI = () => {
                 <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-6 rounded-xl shadow-lg">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-blue-100 text-sm">Ümumi məhsullar</p> 
+                      <p className="text-blue-100 text-sm">{t('adminDashboard.totalProducts')}</p> 
                       {isSummaryLoading ? (
                         <div className="flex justify-center items-center py-2">
                           <Loader2 className="w-6 h-6 animate-spin text-blue-200" />
@@ -159,7 +159,7 @@ const ProductsUI = () => {
                 <div className="bg-gradient-to-r from-green-600 to-green-700 p-6 rounded-xl shadow-lg">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-green-100 text-sm">Anbarda var</p>
+                      <p className="text-green-100 text-sm">{t('adminDashboard.inStock')}</p>
                       {isSummaryLoading ? (
                         <div className="flex justify-center items-center py-2">
                           <Loader2 className="w-6 h-6 animate-spin text-green-200" />
@@ -175,7 +175,7 @@ const ProductsUI = () => {
                 <div className="bg-gradient-to-r from-orange-600 to-orange-700 p-6 rounded-xl shadow-lg">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-orange-100 text-sm">Az qalıb</p>
+                      <p className="text-orange-100 text-sm">{t('adminDashboard.lowStock')}</p>
                       {isSummaryLoading ? (
                         <div className="flex justify-center items-center py-2">
                           <Loader2 className="w-6 h-6 animate-spin text-orange-200" />
@@ -191,7 +191,7 @@ const ProductsUI = () => {
                 <div className="bg-gradient-to-r from-indigo-600 to-indigo-700 p-6 rounded-xl shadow-lg">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-red-100 text-sm">Anbarda yoxdur</p>
+                      <p className="text-red-100 text-sm">{t('adminDashboard.outOfStock')}</p>
                       {isSummaryLoading ? (
                         <div className="flex justify-center items-center py-2">
                           <Loader2 className="w-6 h-6 animate-spin text-red-200" />
@@ -216,7 +216,7 @@ const ProductsUI = () => {
                       className="flex items-center gap-2 px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white hover:bg-gray-700 transition-all"
                     >
                       <Filter className="w-5 h-5" />
-                      <span className="text-sm font-medium">Kateqoriya</span>
+                      <span className="text-sm font-medium">{t('admin.category')}</span>
                       <ChevronDown 
                         className={`w-4 h-4 transition-transform duration-200 ${
                           isCategoryFilterOpen ? 'transform rotate-180' : ''
@@ -271,7 +271,7 @@ const ProductsUI = () => {
                               onClick={() => setSelectedCategories([])}
                               className="w-full mt-3 px-4 py-2 text-sm text-indigo-400 hover:text-red-300 hover:bg-gray-700 rounded-lg transition-colors"
                             >
-                              Filtrləri təmizlə
+                              {t('filters.clearFilters')}
                             </button>
                           )}
                         </div>
@@ -289,7 +289,7 @@ const ProductsUI = () => {
                     <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                     <input
                       type="text"
-                      placeholder="Məhsul axtar..."
+                      placeholder={t('searchProducts')}
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       className="w-full pl-12 pr-12 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
@@ -362,7 +362,7 @@ const ProductsUI = () => {
                         <button
                           onClick={() => handleViewProduct(product)}
                           className="bg-green-600 hover:bg-green-700 p-2 rounded-lg shadow-lg transform hover:scale-110 transition-all duration-200"
-                          title="Məhsula bax"
+                          title={t('productCard.view') || 'Məhsula bax'}
                         >
                           <Eye className="w-4 h-4 text-white" />
                         </button>
@@ -373,7 +373,7 @@ const ProductsUI = () => {
                             setCat(product.id);
                           }}
                           className="bg-blue-600 hover:bg-blue-700 p-2 rounded-lg shadow-lg transform hover:scale-110 transition-all duration-200"
-                          title="Məhsulu redaktə et"
+                          title={t('adminProduct.editProduct')}
                         >
                           <Pen className="w-4 h-4 text-white" />
                         </button>
@@ -383,7 +383,7 @@ const ProductsUI = () => {
                             handleDeleteProduct(product.id);
                           }}
                           className="bg-indigo-600 hover:bg-indigo-700 p-2 rounded-lg shadow-lg transform hover:scale-110 transition-all duration-200"
-                          title="Məhsulu sil"
+                          title={t('adminProduct.remove')}
                         >
                           <Trash className="w-4 h-4 text-white" />
                         </button>
@@ -392,15 +392,15 @@ const ProductsUI = () => {
                       <div className="absolute top-3 left-3">
                         {product.stockQuantity === 0 ? (
                           <span className="bg-indigo-600 text-white px-2 py-1 rounded-full text-xs font-semibold">
-                            Anbarda yoxdur
+                            {t('adminDashboard.outOfStock')}
                           </span>
                         ) : product.stockQuantity <= 10 ? (
                           <span className="bg-orange-600 text-white px-2 py-1 rounded-full text-xs font-semibold">
-                            Anbarda azdır
+                            {t('adminDashboard.lowStock')}
                           </span>
                         ) : (
                           <span className="bg-green-600 text-white px-2 py-1 rounded-full text-xs font-semibold">
-                            Anbarda var
+                            {t('adminDashboard.inStock')}
                           </span>
                         )}
                       </div>
@@ -432,7 +432,7 @@ const ProductsUI = () => {
                         <div className="flex items-center justify-between text-sm">
                           <span className="text-gray-400 flex items-center gap-1">
                             <Package className="w-4 h-4" />
-                            Stok
+                            {t('adminProduct.stockQuantity')}
                           </span>
                           <span className="text-white font-medium">{product.stockQuantity}</span>
                         </div>
@@ -441,7 +441,7 @@ const ProductsUI = () => {
                           <div className="flex items-center justify-between text-sm">
                             <span className="text-gray-400 flex items-center gap-1">
                               <Palette className="w-4 h-4" />
-                              Rənglər
+                              {t('productCard.colors') || 'Rənglər'}
                             </span>
                             <span className="text-white font-medium">
                               {product.colors.length}
@@ -453,7 +453,7 @@ const ProductsUI = () => {
                           <div className="flex items-center justify-between text-sm">
                             <span className="text-gray-400 flex items-center gap-1">
                               <Ruler className="w-4 h-4" />
-                              Ölçülər
+                              {t('productCard.sizes') || 'Ölçülər'}
                             </span>
                             <span className="text-white font-medium">
                               {product.sizes.length}
@@ -465,7 +465,7 @@ const ProductsUI = () => {
                       {/* Colors Preview */}
                       {product.colors && product.colors.length > 0 && (
                         <div className="mb-3">
-                          <p className="text-xs text-gray-400 mb-2">Mövcud rənglər:</p>
+                          <p className="text-xs text-gray-400 mb-2">{t('productCard.availableColors') || 'Mövcud rənglər:'}</p>
                           <div className="flex flex-wrap gap-1">
                             {product.colors.slice(0, 4).map((color, index) => (
                               <span
@@ -477,7 +477,7 @@ const ProductsUI = () => {
                             ))}
                             {product.colors.length > 4 && (
                               <span className="text-gray-400 text-xs self-center">
-                                +{product.colors.length - 4} daha çox
+                                +{product.colors.length - 4} {t('productCard.more') || 'daha çox'}
                               </span>
                             )}
                           </div>
@@ -487,7 +487,7 @@ const ProductsUI = () => {
                       {/* Sizes Preview */}
                       {product.sizes && product.sizes.length > 0 && (
                         <div>
-                          <p className="text-xs text-gray-400 mb-2">Mövcud ölçülər:</p>
+                          <p className="text-xs text-gray-400 mb-2">{t('productCard.availableSizes') || 'Mövcud ölçülər:'}</p>
                           <div className="flex flex-wrap gap-1">
                             {product.sizes.slice(0, 4).map((size, index) => (
                               <span
@@ -499,7 +499,7 @@ const ProductsUI = () => {
                             ))}
                             {product.sizes.length > 4 && (
                               <span className="text-gray-400 text-xs self-center">
-                                +{product.sizes.length - 4} daha çox
+                                +{product.sizes.length - 4} {t('productCard.more') || 'daha çox'}
                               </span>
                             )}
                           </div>
@@ -516,24 +516,24 @@ const ProductsUI = () => {
                   <Package className="w-16 h-16 text-gray-600 mx-auto mb-4" />
                   {searchQuery ? (
                     <>
-                      <h3 className="text-xl font-semibold text-gray-400 mb-2">Heç bir nəticə tapılmadı</h3>
-                      <p className="text-gray-500 mb-6">"{searchQuery}" üçün məhsul tapılmadı</p>
+                      <h3 className="text-xl font-semibold text-gray-400 mb-2">{t('noProductsFound')}</h3>
+                      <p className="text-gray-500 mb-6">{t('productsPage.searchResultsFor', { query: searchQuery })}</p>
                       <button
                         onClick={() => setSearchQuery("")}
                         className="px-6 py-3 bg-gray-700 transition rounded-lg font-semibold text-white hover:bg-gray-600"
                       >
-                        Axtarışı təmizlə
+                        {t('productsPage.clear')}
                       </button>
                     </>
                   ) : (
                     <>
-                      <h3 className="text-xl font-semibold text-gray-400 mb-2">Heç bir məhsul tapılmadı</h3>
-                      <p className="text-gray-500 mb-6">İlk məhsulunu əlavə etməklə başla</p>
+                      <h3 className="text-xl font-semibold text-gray-400 mb-2">{t('noProductsFound')}</h3>
+                      <p className="text-gray-500 mb-6">{t('admin.manageProducts')}</p>
                       <button
                         onClick={() => setModalType("add")}
                         className="px-6 py-3 bg-white transition rounded-lg font-semibold text-gray-900 hover:bg-gray-100"
                       >
-                        Məhsul əlavə et
+                        {t('admin.addNewProduct')}
                       </button>
                     </>
                   )}

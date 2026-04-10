@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { X, Plus, Trash2, Settings } from 'lucide-react';
 import { useAddProductSpecificationsMutation } from '../../../store/API';
 import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 
 const AddProductSpecifications = ({ setOpen, productId, productName }) => {
+  const { t } = useTranslation();
   const [addSpecs, { isLoading }] = useAddProductSpecificationsMutation();
   
   const [specificationGroups, setSpecificationGroups] = useState([
@@ -91,7 +93,7 @@ const AddProductSpecifications = ({ setOpen, productId, productName }) => {
     );
 
     if (!isValid) {
-      toast.error('Zəhmət olmasa bütün tələb olunan sahələri doldurun');
+      toast.error(t("adminProduct.fillAllFields"));
       return;
     }
 
@@ -102,11 +104,11 @@ const AddProductSpecifications = ({ setOpen, productId, productName }) => {
         specificationGroups: specificationGroups
       }).unwrap();
       
-      toast.success('Məhsul spesifikasiyaları uğurla əlavə edildi!');
+      toast.success(t("adminProduct.specsAddedSuccess"));
       setOpen();
     } catch (error) {
       console.error('Error adding specifications:', error);
-      toast.error(error?.data?.message || 'Spesifikasiyaları əlavə etmək uğursuz oldu');
+      toast.error(error?.data?.message || t("adminProduct.failedAddSpecs"));
     }
   };
 
@@ -118,7 +120,7 @@ const AddProductSpecifications = ({ setOpen, productId, productName }) => {
           <div className="flex items-center gap-3">
             <Settings className="w-6 h-6 text-blue-400" />
             <div>
-              <h2 className="text-xl font-bold text-white">Məhsul spesifikasiyaları əlavə et</h2>
+              <h2 className="text-xl font-bold text-white">{t("adminProduct.addProductSpecs")}</h2>
               <p className="text-gray-400 text-sm">{productName}</p>
             </div>
           </div>
@@ -139,13 +141,13 @@ const AddProductSpecifications = ({ setOpen, productId, productName }) => {
                 <div className="flex items-center gap-3 mb-4">
                   <div className="flex-1">
                     <label className="block text-sm font-medium text-gray-300 mb-2">
-                      Qrup adı *
+                      {t("adminProduct.groupName")} *
                     </label>
                     <input
                       type="text"
                       value={group.groupName}
                       onChange={(e) => updateGroupName(groupIndex, e.target.value)}
-                      placeholder="məs: Texniki xüsusiyyətlər, Ölçülər"
+                      placeholder={t("adminProduct.groupNamePlaceholder")}
                       className="w-full px-3 py-2 bg-gray-600 border border-gray-500 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-blue-500"
                       required
                     />
@@ -168,39 +170,39 @@ const AddProductSpecifications = ({ setOpen, productId, productName }) => {
                       <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
                         <div>
                           <label className="block text-xs font-medium text-gray-300 mb-1">
-                            Xüsusiyyət adı *
+                            {t("adminProduct.specName")} *
                           </label>
                           <input
                             type="text"
                             value={item.name}
                             onChange={(e) => updateItem(groupIndex, itemIndex, 'name', e.target.value)}
-                            placeholder="məs: Çəki, Rəng"
+                            placeholder={t("adminProduct.specNamePlaceholder")}
                             className="w-full px-2 py-1.5 bg-gray-500 border border-gray-400 rounded text-white text-sm placeholder-gray-400 focus:outline-none focus:border-blue-500"
                             required
                           />
                         </div>
                         <div>
                           <label className="block text-xs font-medium text-gray-300 mb-1">
-                            Dəyər *
+                            {t("adminProduct.value")} *
                           </label>
                           <input
                             type="text"
                             value={item.value}
                             onChange={(e) => updateItem(groupIndex, itemIndex, 'value', e.target.value)}
-                            placeholder="məs: 2.5, Qara"
+                            placeholder={t("adminProduct.valuePlaceholder")}
                             className="w-full px-2 py-1.5 bg-gray-500 border border-gray-400 rounded text-white text-sm placeholder-gray-400 focus:outline-none focus:border-blue-500"
                             required
                           />
                         </div>
                         <div>
                           <label className="block text-xs font-medium text-gray-300 mb-1">
-                            Vahid
+                            {t("adminProduct.unit")}
                           </label>
                           <input
                             type="text"
                             value={item.unit}
                             onChange={(e) => updateItem(groupIndex, itemIndex, 'unit', e.target.value)}
-                            placeholder="məs: kq, sm, düym"
+                            placeholder={t("adminProduct.unitPlaceholder")}
                             className="w-full px-2 py-1.5 bg-gray-500 border border-gray-400 rounded text-white text-sm placeholder-gray-400 focus:outline-none focus:border-blue-500"
                           />
                         </div>
@@ -227,7 +229,7 @@ const AddProductSpecifications = ({ setOpen, productId, productName }) => {
                   className="mt-3 flex items-center gap-2 px-3 py-2 text-blue-400 hover:text-blue-300 hover:bg-blue-900/20 rounded-lg transition-colors text-sm"
                 >
                   <Plus className="w-4 h-4" />
-                  Xüsusiyyət elementi əlavə et
+                  {t("adminProduct.addSpecItem")}
                 </button>
               </div>
             ))}
@@ -239,7 +241,7 @@ const AddProductSpecifications = ({ setOpen, productId, productName }) => {
               className="w-full flex items-center justify-center gap-2 px-4 py-3 border-2 border-dashed border-gray-600 hover:border-gray-500 rounded-lg text-gray-400 hover:text-gray-300 transition-colors"
             >
               <Plus className="w-5 h-5" />
-              Xüsusiyyət qrupu əlavə et
+              {t("adminProduct.addSpecGroup")}
             </button>
           </div>
 
@@ -250,7 +252,7 @@ const AddProductSpecifications = ({ setOpen, productId, productName }) => {
               onClick={setOpen}
               className="px-4 py-2 text-gray-400 hover:text-white transition-colors"
             >
-              Ləğv et
+              {t("adminProduct.cancel")}
             </button>
             <button
               type="submit"
@@ -260,7 +262,7 @@ const AddProductSpecifications = ({ setOpen, productId, productName }) => {
               {isLoading && (
                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
               )}
-              {isLoading ? 'Əlavə edilir...' : 'Spesifikasiyaları əlavə et'}
+              {isLoading ? t("adminProduct.adding") : t("adminProduct.addProductSpecs")}
             </button>
           </div>
         </form>

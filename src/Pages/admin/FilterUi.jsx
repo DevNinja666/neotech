@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Plus, Edit2, Trash2, ChevronDown, ChevronUp, Save, X, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { 
   useAddFilterMutation, 
@@ -11,6 +12,7 @@ import {
 import { toast } from 'react-toastify';
 
 const FilterUi = () => {
+  const { t } = useTranslation();
   const [selectedFilter, setSelectedFilter] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState('add'); 
@@ -203,11 +205,11 @@ const FilterUi = () => {
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
           <div>
-            <h1 className="text-4xl font-bold text-white mb-2">Filterlərin idarə edilməsi</h1>
-            <p className="text-gray-400 mt-1">Məhsul filtrlərini və onların seçimlərini idarə et</p>
+            <h1 className="text-4xl font-bold text-white mb-2">{t('adminFilters.title')}</h1>
+            <p className="text-gray-400 mt-1">{t('adminFilters.subtitle')}</p>
           </div>
           <button onClick={() => openModal('add')} className="px-6 py-3 bg-white text-gray-900 font-semibold rounded-lg shadow-lg flex items-center gap-2 hover:bg-gray-100 transition-all duration-200">
-            <Plus className="w-5 h-5" /> Filtr əlavə et
+            <Plus className="w-5 h-5" /> {t('adminFilters.addFilter')}
           </button>
         </div>
 
@@ -240,7 +242,7 @@ const FilterUi = () => {
 
                   {expandedFilters[filter.id] && Array.isArray(filter.options) && filter.options.length > 0 && (
                     <div className="mt-6 ml-12">
-                      <h4 className="font-semibold text-white mb-4 text-lg">Seçimlər ({filter.options.length})</h4>
+                      <h4 className="font-semibold text-white mb-4 text-lg">{t('adminFilters.options') || 'Seçimlər'} ({filter.options.length})</h4>
                       <div className="space-y-3">
                         {filter.options.map((option) => (
                           <div key={option.id} className="flex items-center justify-between p-4 bg-gray-700 rounded-lg">
@@ -331,11 +333,11 @@ const FilterUi = () => {
 
                   {modalMode !== 'view' && (
                     <div className="flex justify-end gap-4 pt-6 border-t border-gray-600">
-                        <button type="button" onClick={closeModal} className="px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 font-semibold transition-colors">Ləğv et</button>
+                        <button type="button" onClick={closeModal} className="px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 font-semibold transition-colors">{t('adminProduct.cancel')}</button>
                       <button type="button" onClick={handleSubmit} disabled={loading} className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2 disabled:opacity-50 font-semibold transition-colors">
                         {loading && <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>}
                         <Save className="w-4 h-4" />
-                        {modalMode === 'add' ? 'Filtri yarat' : 'Dəyişiklikləri yadda saxla'}
+                        {modalMode === 'add' ? t('adminFilters.addFilter') : t('adminProduct.updateProduct')}
                       </button>
                     </div>
                   )}

@@ -3,18 +3,20 @@ import { X, Upload, Trash2, Plus, FileText } from "lucide-react";
 import { useAddDetailImagesMutation, useAddProductMutation, useGetCategoriesQuery, useGetUserRolesQuery, useAddProductPdfMutation, useGetProductPdfsQuery, useGetBrandsQuery, useGetBrandQuery, useGetProductsBrandQuery } from "../../../store/API";
 import { toast } from "react-toastify";
 import { WiRefresh } from "react-icons/wi";
+import { useTranslation } from "react-i18next";
 
 const ProductFormUI = ({setOpen}) => {
+  const { t } = useTranslation();
 
   const { data: userRoles, error, isRolesLoading, refetch } = useGetUserRolesQuery();
 
-  // Map user role IDs to Azerbaijani names
+  // Map user role IDs to localized names
   const getRoleName = (roleId) => {
     const roleNames = {
-      1: "ümumi",
-      2: "topdan",
-      3: "diller",
-      4: "eksklüziv diller"
+      1: t("adminProduct.roles.general"),
+      2: t("adminProduct.roles.wholesale"),
+      3: t("adminProduct.roles.dealer"),
+      4: t("adminProduct.roles.exclusiveDealer")
     };
     return roleNames[roleId] || userRoles?.[roleId]?.name || `Role ${roleId}`;
   };
@@ -116,7 +118,7 @@ const ProductFormUI = ({setOpen}) => {
     if (!selectedFile) return;
 
     if (selectedFile.type !== 'application/pdf') {
-      toast.error("Zəhmət olmasa yalnız PDF faylları yükləyin");
+      toast.error(t("adminProduct.pleaseUploadOnlyPdf"));
       return;
     }
 
@@ -183,7 +185,7 @@ const ProductFormUI = ({setOpen}) => {
     e.preventDefault();
 
     if (!file) {
-      toast.error("Zəhmət olmasa əvvəlcə şəkil yükləyin");
+      toast.error(t("adminProduct.pleaseUploadImage"));
       return;
     }
 
@@ -233,10 +235,10 @@ const ProductFormUI = ({setOpen}) => {
         }).unwrap();
       }
 
-      toast.success("Məhsul uğurla əlavə edildi");
+      toast.success(t("adminProduct.productAddedSuccess"));
       close();
     } catch (error) {
-      toast.error(error?.data || error?.message || "Nəsə səhv getdi");
+      toast.error(error?.data || error?.message || t("adminProduct.somethingWentWrong"));
     }
   };
 
@@ -273,7 +275,7 @@ const ProductFormUI = ({setOpen}) => {
   return (
     <div className="bg-[#1f1f1f] text-white p-6 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto dark-scrollbar">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold">Yeni məhsul əlavə et</h2>
+        <h2 className="text-2xl font-bold">{t("adminProduct.addNewProduct")}</h2>
       </div>
 
       <div className="space-y-6">
@@ -282,7 +284,7 @@ const ProductFormUI = ({setOpen}) => {
           {/* Product Name */}
           <div>
             <label className="block text-sm font-medium mb-2">
-              Məhsul adı *
+              {t("adminProduct.productName")} *
             </label>
             <input
               type="text"
@@ -291,13 +293,13 @@ const ProductFormUI = ({setOpen}) => {
               onChange={handleInputChange}
               required
               className="w-full px-3 py-2 bg-[#2c2c2c] border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              placeholder="Məhsul adını daxil edin"
+              placeholder={t("adminProduct.productNamePlaceholder")}
             />
           </div>
 
           {/* SKU */}
           <div>
-            <label className="block text-sm font-medium mb-2">SKU *</label>
+            <label className="block text-sm font-medium mb-2">{t("adminProduct.sku")} *</label>
             <input
               type="text"
               name="sku"
@@ -305,13 +307,13 @@ const ProductFormUI = ({setOpen}) => {
               onChange={handleInputChange}
               required
               className="w-full px-3 py-2 bg-[#2c2c2c] border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              placeholder="SKU daxil edin"
+              placeholder={t("adminProduct.skuPlaceholder")}
             />
           </div>
 
           {/* Stock Quantity */}
           <div>
-            <label className="block text-sm font-medium mb-2">Stok miqdarı *</label>
+            <label className="block text-sm font-medium mb-2">{t("adminProduct.stockQuantity")} *</label>
             <input
               type="number"
               name="stockQuantity"
@@ -325,7 +327,7 @@ const ProductFormUI = ({setOpen}) => {
 
           {/* Category */}
           <div>
-            <label className="block text-sm font-medium mb-2">Kateqoriya *</label>
+            <label className="block text-sm font-medium mb-2">{t("adminProduct.category")} *</label>
             <select
               name="categoryId"
               value={formData.categoryId}
@@ -333,7 +335,7 @@ const ProductFormUI = ({setOpen}) => {
               required
               className="w-full px-3 py-2 dark-scrollbar bg-[#2c2c2c] border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
             >
-              <option value="" disabled>Kateqoriya seçin</option>
+              <option value="" disabled>{t("adminProduct.selectCategory")}</option>
               {sortedCat?.map((category) => (
                 <option key={category.id} value={category.id}>
                   {category.name}
@@ -344,7 +346,7 @@ const ProductFormUI = ({setOpen}) => {
 
           {/* Brand */}
           <div>
-            <label className="block text-sm font-medium mb-2">Brend *</label>
+            <label className="block text-sm font-medium mb-2">{t("adminProduct.brand")} *</label>
             <select
               name="brandId"
               value={formData.brandId}
@@ -352,7 +354,7 @@ const ProductFormUI = ({setOpen}) => {
               required
               className="w-full px-3 py-2 bg-[#2c2c2c] border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
             >
-              <option value="">Brend seçin</option>
+              <option value="">{t("adminProduct.selectBrand")}</option>
               {brands?.map((brand) => (
                 <option key={brand.id} value={brand.id}>
                   {brand.name}
@@ -373,40 +375,40 @@ const ProductFormUI = ({setOpen}) => {
             className="w-4 h-4 text-indigo-600 bg-[#2c2c2c] border-gray-600 rounded focus:ring-indigo-500 focus:ring-2"
           />
           <label htmlFor="isHotDeal" className="text-sm font-medium">
-            Xüsusi təklif kimi işarələ
+            {t("adminProduct.markAsHotDeal")}
           </label>
         </div>
 
         {/* Description */}
         <div>
-          <label className="block text-sm font-medium mb-2">Açıqlama</label>
+          <label className="block text-sm font-medium mb-2">{t("adminProduct.description")}</label>
           <textarea
             name="description"
             value={formData.description}
             onChange={handleInputChange}
             rows="4"
             className="w-full px-3 py-2 bg-[#2c2c2c] border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            placeholder="Məhsul açıqlamasını daxil edin"
+            placeholder={t("adminProduct.descriptionPlaceholder")}
           />
         </div>
 
         {/* Short Description */}
         <div>
-          <label className="block text-sm font-medium mb-2">Qısa açıqlama</label>
+          <label className="block text-sm font-medium mb-2">{t("adminProduct.shortDescription")}</label>
           <textarea
             name="shortDescription"
             value={formData.shortDescription}
             onChange={handleInputChange}
             rows="2"
             className="w-full px-3 py-2 bg-[#2c2c2c] border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            placeholder="Qısa açıqlama daxil edin"
+            placeholder={t("adminProduct.shortDescriptionPlaceholder")}
           />
         </div>
 
         {/* Pricing Section */}
         <div>
           <div className="flex justify-between items-center mb-4">
-            <label className="block text-sm font-medium">İstifadəçi roluna görə qiymətlər</label>
+            <label className="block text-sm font-medium">{t("adminProduct.pricesByUserRole")}</label>
           </div>
           <div className="border border-gray-600 rounded-md">
             {formData.prices.map((item, index) => (
@@ -419,7 +421,7 @@ const ProductFormUI = ({setOpen}) => {
 
                   {/* Price */}
                   <div>
-                    <label className="block text-xs font-medium mb-1">Qiymət</label>
+                    <label className="block text-xs font-medium mb-1">{t("adminProduct.price")}</label>
                     <input
                       type="number"
                       value={item.price === 0 ? '' : item.price}
@@ -433,7 +435,7 @@ const ProductFormUI = ({setOpen}) => {
 
                   {/* Discounted Price */}
                   <div>
-                    <label className="block text-xs font-medium mb-1 whitespace-nowrap">Endirimli qiymət</label>
+                    <label className="block text-xs font-medium mb-1 whitespace-nowrap">{t("adminProduct.discountedPrice")}</label>
                     <input
                       type="number"
                       min="0"
@@ -452,7 +454,7 @@ const ProductFormUI = ({setOpen}) => {
 
         {/* Images */}
         <div>
-          <label className="block text-sm font-medium mb-2">Məhsul şəkilləri</label>
+          <label className="block text-sm font-medium mb-2">{t("adminProduct.productImages")}</label>
           <div className="border-2 border-dashed border-gray-600 rounded-lg p-6 text-center">
             <input
               type="file"
@@ -467,10 +469,10 @@ const ProductFormUI = ({setOpen}) => {
             >
               <Upload className="w-8 h-8 text-gray-400" />
               <span className="text-gray-400">
-                Şəkil yükləmək üçün klik edin və ya sürükləyin
+                {t("adminProduct.uploadImage")}
               </span>
               <span className="text-sm text-gray-500">
-                PNG, JPG, GIF up to 10MB each
+                {t("adminProduct.imageFormats")}
               </span>
             </label>
           </div>
@@ -498,7 +500,7 @@ const ProductFormUI = ({setOpen}) => {
 
         {/* Detailed Images */}
         <div>
-          <label className="block text-sm font-medium mb-2">Ətraflı şəkillər</label>
+          <label className="block text-sm font-medium mb-2">{t("adminProduct.detailedImages")}</label>
           <div className="border-2 border-dashed border-gray-600 rounded-lg p-6 text-center">
             <input
               type="file"
@@ -514,10 +516,10 @@ const ProductFormUI = ({setOpen}) => {
             >
               <Upload className="w-8 h-8 text-gray-400" />
               <span className="text-gray-400">
-                Şəkil yükləmək üçün klik edin və ya sürükləyin
+                {t("adminProduct.uploadDetailedImages")}
               </span>
               <span className="text-sm text-gray-500">
-                PNG, JPG, GIF up to 10MB each
+                {t("adminProduct.imageFormats")}
               </span>
             </label>
           </div>
@@ -547,7 +549,7 @@ const ProductFormUI = ({setOpen}) => {
 
         {/* PDF Upload Section */}
         <div>
-          <label className="block text-sm font-medium mb-2">Məhsul spesifikasiyası (PDF)</label>
+          <label className="block text-sm font-medium mb-2">{t("adminProduct.productSpecificationPdf")}</label>
           <div className="border-2 border-dashed border-gray-600 rounded-lg p-6 text-center">
             <input
               type="file"
@@ -562,10 +564,10 @@ const ProductFormUI = ({setOpen}) => {
             >
               <FileText className="w-8 h-8 text-gray-400" />
               <span className="text-gray-400">
-                PDF spesifikasiya yükləmək üçün klik edin
+                {t("adminProduct.clickToUploadPdf")}
               </span>
               <span className="text-sm text-gray-500">
-                PDF up to 10MB
+                {t("adminProduct.pdfFormat")}
               </span>
             </label>
           </div>
@@ -593,28 +595,28 @@ const ProductFormUI = ({setOpen}) => {
               {/* PDF Custom Name */}
               <div>
                 <label className="block text-sm font-medium mb-2">
-                  Xüsusi fayl adı (İxtiyari)
+                  {t("adminProduct.customFileName")}
                 </label>
                 <input
                   type="text"
                   value={pdfCustomName}
                   onChange={(e) => setPdfCustomName(e.target.value)}
                   className="w-full px-3 py-2 bg-[#2c2c2c] border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                  placeholder="PDF üçün xüsusi ad daxil edin"
+                  placeholder={t("adminProduct.customPdfNamePlaceholder")}
                 />
               </div>
 
               {/* PDF Description */}
               <div>
                 <label className="block text-sm font-medium mb-2">
-                  PDF açıqlaması (İxtiyari)
+                  {t("adminProduct.pdfDescription")}
                 </label>
                 <textarea
                   value={pdfDescription}
                   onChange={(e) => setPdfDescription(e.target.value)}
                   rows="2"
                   className="w-full px-3 py-2 bg-[#2c2c2c] border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                  placeholder="PDF üçün açıqlama daxil edin"
+                  placeholder={t("adminProduct.pdfDescriptionPlaceholder")}
                 />
               </div>
             </div>
@@ -629,7 +631,7 @@ const ProductFormUI = ({setOpen}) => {
             className="px-6 py-2 bg-gray-600 hover:bg-gray-700 rounded-md font-semibold"
             disabled={isProductLoading || isDetailLoading || isPdfLoading}
           >
-            Ləğv et
+            {t("adminProduct.cancel")}
           </button>
           <button
             type="button"
@@ -637,7 +639,7 @@ const ProductFormUI = ({setOpen}) => {
             disabled={isProductLoading || isDetailLoading || isPdfLoading}
             className="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 rounded-md font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {isProductLoading || isDetailLoading || isPdfLoading ? "Əlavə edilir..." : "Məhsul əlavə et"}
+            {isProductLoading || isDetailLoading || isPdfLoading ? t("adminProduct.adding") : t("adminProduct.addProduct")}
           </button>
         </div>
       </div>
